@@ -1,0 +1,8 @@
+{
+    "profile": "dio-input",
+    "label": "Digital input (door, switch)",
+    "transport": "gpio",
+    "poll_ms": 500,
+    "properties": [{"name": "active", "type": "bool", "line": "${line}"}],
+    "guard": {"class": "sensor"}
+}

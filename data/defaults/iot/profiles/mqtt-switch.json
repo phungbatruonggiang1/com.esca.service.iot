@@ -1,0 +1,12 @@
+{
+    "profile": "mqtt-switch",
+    "label": "Switch on the local MQTT broker",
+    "transport": "mqtt-local",
+    "properties": [
+        {"name": "on", "type": "bool", "topic": "${topic}/state", "json": "state"},
+        {"name": "power_w", "type": "float", "unit": "W", "topic": "${topic}/power"}
+    ],
+    "commands": [{"name": "set", "args": {"on": "bool"},
+                  "write": {"topic": "${topic}/set", "payload": {"state": "=on"}}}],
+    "guard": {"class": "actuator", "confirm": false}
+}

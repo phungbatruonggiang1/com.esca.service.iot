@@ -1,0 +1,8 @@
+{
+    "profile": "i2c-tmp102",
+    "label": "TMP102 temperature sensor (I2C)",
+    "transport": "i2c",
+    "poll_ms": 2000,
+    "properties": [{"name": "temperature", "type": "float", "unit": "°C", "reg": 0, "format": "s16be", "scale": 0.00390625}],
+    "guard": {"class": "sensor"}
+}

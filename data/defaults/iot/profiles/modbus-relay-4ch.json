@@ -1,0 +1,19 @@
+{
+    "profile": "modbus-relay-4ch",
+    "label": "4-channel Modbus relay",
+    "transport": "modbus",
+    "poll_ms": 1000,
+    "properties": [
+        {"name": "ch1", "type": "bool", "access": "rw", "coil": 0},
+        {"name": "ch2", "type": "bool", "access": "rw", "coil": 1},
+        {"name": "ch3", "type": "bool", "access": "rw", "coil": 2},
+        {"name": "ch4", "type": "bool", "access": "rw", "coil": 3}
+    ],
+    "commands": [
+        {"name": "set", "args": {"channel": "int", "on": "bool"},
+         "write": {"coil": "channel - 1", "value": "on"}},
+        {"name": "all_off", "write": [
+            {"coil": 0, "value": 0}, {"coil": 1, "value": 0}, {"coil": 2, "value": 0}, {"coil": 3, "value": 0}]}
+    ],
+    "guard": {"class": "actuator", "confirm": false}
+}

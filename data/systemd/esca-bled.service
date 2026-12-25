@@ -1,0 +1,26 @@
+[Unit]
+Description=ESCA BLE service (sensors, phone set-up)
+Requires=dbus.socket
+After=dbus.socket bluetooth.service esca-guardd.service
+Wants=bluetooth.service
+Before=esca-platform.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/sbin/esca-bled
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+WatchdogSec=10s
+User=esca-ble
+SupplementaryGroups=esca
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=48M
+
+[Install]
+WantedBy=esca-platform.target

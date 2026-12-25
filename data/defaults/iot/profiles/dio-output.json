@@ -1,0 +1,9 @@
+{
+    "profile": "dio-output",
+    "label": "Digital output (relay, lamp, fan)",
+    "transport": "gpio",
+    "poll_ms": 1000,
+    "properties": [{"name": "on", "type": "bool", "access": "rw", "line": "${line}"}],
+    "commands": [{"name": "set", "args": {"on": "bool"}, "write": {"line": "${line}", "value": "on"}}],
+    "guard": {"class": "actuator", "confirm": false}
+}

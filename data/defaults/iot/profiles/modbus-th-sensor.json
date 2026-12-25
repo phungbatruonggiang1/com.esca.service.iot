@@ -1,0 +1,11 @@
+{
+    "profile": "modbus-th-sensor",
+    "label": "Modbus temperature and humidity sensor",
+    "transport": "modbus",
+    "poll_ms": 5000,
+    "properties": [
+        {"name": "temperature", "type": "float", "unit": "°C", "input": 1, "signed": true, "scale": 0.1},
+        {"name": "humidity", "type": "float", "unit": "%", "input": 2, "scale": 0.1}
+    ],
+    "guard": {"class": "sensor"}
+}

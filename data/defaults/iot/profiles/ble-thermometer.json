@@ -1,0 +1,14 @@
+{
+    "profile": "ble-thermometer",
+    "label": "BLE thermometer (Environmental Sensing)",
+    "transport": "ble",
+    "poll_ms": 60000,
+    "properties": [
+        {"name": "temperature", "type": "float", "unit": "°C", "char": "00002a6e-0000-1000-8000-00805f9b34fb",
+         "format": "s16le", "scale": 0.01, "notify": true},
+        {"name": "humidity", "type": "float", "unit": "%", "char": "00002a6f-0000-1000-8000-00805f9b34fb",
+         "format": "u16le", "scale": 0.01, "notify": true},
+        {"name": "battery", "type": "int", "unit": "%", "char": "00002a19-0000-1000-8000-00805f9b34fb", "format": "u8"}
+    ],
+    "guard": {"class": "sensor"}
+}
